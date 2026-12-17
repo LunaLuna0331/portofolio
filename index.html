@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>駱亭羽｜互動式個人作品集 Interactive Portfolio</title>
+  <meta name="description" content="駱亭羽 的互動式個人作品集——結合視覺藝術創作、版畫寫生與前端創意程式技術，打造具備 OKLCH 色彩系統、流體字階與沉浸式作品展間的展示平台。" />
+  <meta name="keywords"
+    content="Interactive Portfolio, Student Portfolio, UI/UX Design, Frontend Development, 互動式個人作品集, 駱亭羽, 輔仁大學軟創系, OKLCH, 版畫, 視覺設計" />
+  <meta name="author" content="駱亭羽" />
+  <meta name="theme-color" content="#1e2736" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="駱亭羽 Luna Luo｜互動式個人作品集 Interactive Portfolio" />
+  <meta property="og:description" content="天主教輔仁大學軟創系在讀學生作品集：12 件原創視覺作品展間、原生互動技術實驗室、學習創作時序圖與學生履歷 PDF 下載。" />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/main.css" />
+
+  <!-- Schema.org 結構化資料 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "駱亭羽 — 互動式個人作品集",
+    "description": "結合視覺設計與創意程式技術的展示平台",
+    "keywords": ["Interactive Portfolio", "Creative Developer", "UI/UX Design", "Frontend Development"],
+    "mainEntity": {
+      "@type": "Person",
+      "name": "駱亭羽 Luna Luo",
+      "jobTitle": "大學在讀生｜視覺創作與互動前端設計學習者",
+      "email": "mailto:b29013922@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "New Taipei",
+        "addressCountry": "TW"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "天主教輔仁大學 軟創系"
+      },
+      "knowsAbout": [
+        "Frontend Development",
+        "UI/UX Design",
+        "OKLCH Color System",
+        "Fluid Typography",
+        "Canvas Animation",
+        "Printmaking & Visual Art"
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <!-- 頂部導覽列（Desktop 橫向導覽 / Mobile 漢堡選單） -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="回到首頁">
+        <span class="brand-mark" aria-hidden="true">LL</span>
+        <span class="brand-text">
+          <strong>Luna Luo</strong>
+          <small>Student Portfolio</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link is-active" data-section="hero">首頁</a></li>
+          <li><a href="#gallery" class="nav-link" data-section="gallery">作品展間</a></li>
+          <li><a href="#tech-lab" class="nav-link" data-section="tech-lab">技術展示</a></li>
+          <li><a href="#resume" class="nav-link" data-section="resume">學習與履歷</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">下載／聯絡</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="assets/resume.pdf" download="駱亭羽_學生履歷.pdf" class="btn btn-primary btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>下載 PDF 履歷</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer"
+          aria-label="開啟導覽選單">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile 漢堡抽屜選單 (390px) -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="行動版導覽">
+        <ul class="mobile-nav-list">
+          <li><a href="#hero" class="mobile-nav-link" data-section="hero">01 / 首頁總覽</a></li>
+          <li><a href="#gallery" class="mobile-nav-link" data-section="gallery">02 / 沉浸式作品展間</a></li>
+          <li><a href="#tech-lab" class="mobile-nav-link" data-section="tech-lab">03 / 原生技術展示</a></li>
+          <li><a href="#resume" class="mobile-nav-link" data-section="resume">04 / 動態履歷時序</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-section="contact">05 / 履歷下載與聯絡</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+          <a href="assets/resume.pdf" download="駱亭羽_學生履歷.pdf" class="btn btn-primary btn-full">一鍵下載 PDF 學生履歷</a>
+          <a href="resume.html" class="btn btn-ghost btn-full">檢視線上網頁履歷</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. 首頁 Hero：10 秒內可辨識身份、能力與入口 -->
+    <section id="hero" class="section hero-section" aria-labelledby="hero-title">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content" data-reveal>
+          <div class="eyebrow-group">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              作品集 · Visual Art &amp; Creative Frontend
+            </span>
+            <span class="meta-tag">輔仁大學 軟創系 · New Taipei, Taiwan</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            駱亭羽 <span class="text-gradient">Luna Luo</span>
+          </h1>
+
+          <p class="hero-lead">
+            天主教輔仁大學軟創系學生。
+            結合<strong>美術視覺創作底蘊</strong>與<strong>前端程式技術練習</strong>，「作品不只是被觀看的成果，網站本身也可以成為展現學習能力的互動作品。」
+          </p>
+
+          <div class="hero-cta">
+            <a href="#gallery" class="btn btn-primary">
+              <span>進入作品展間</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="assets/resume.pdf" download="駱亭羽_學生履歷.pdf" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <polyline points="9 15 12 18 15 15" />
+              </svg>
+              <span>一鍵下載學生履歷 PDF</span>
+            </a>
+            <a href="resume.html" class="btn btn-ghost">網頁版履歷</a>
+          </div>
+
+          <!-- 10 秒快速識別核心指標（反映學生作品集真實規格） -->
+          <dl class="hero-metrics" aria-label="作品集核心規格與創作統計">
+            <div class="metric-card">
+              <dt>典藏視覺作品</dt>
+              <dd>12 <span>件原創</span></dd>
+            </div>
+            <div class="metric-card">
+              <dt>涵蓋創作媒材</dt>
+              <dd>3 <span>大類別</span></dd>
+            </div>
+            <div class="metric-card">
+              <dt>OKLCH 無障礙對比</dt>
+              <dd>AA <span>規範</span></dd>
+            </div>
+            <div class="metric-card">
+              <dt>響應式設計斷點</dt>
+              <dd>1440<span>/390</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 右側：精選互動展示卡片（可即時預覽作品與粒子模式切換） -->
+        <aside class="hero-showcase" data-reveal aria-label="首頁精選創作預覽">
+          <div class="showcase-frame">
+            <div class="showcase-topbar">
+              <span class="mono-label">EXHIBITION PREVIEW · 01</span>
+              <div class="canvas-controls">
+                <button type="button" class="chip-btn is-active" id="canvas-mode-btn" title="切換背景粒子互動模式">
+                  粒子場域：星網
+                </button>
+              </div>
+            </div>
+            <div class="showcase-visual-stack">
+              <figure class="showcase-featured-work">
+                <img src="assets/works/blossom-kimono-diptych.jpg" alt="櫻花 版畫預覽" loading="eager" />
+                <figcaption>
+                  <span class="work-cat">壓克力版組合作</span>
+                  <strong>櫻花</strong>
+                  <button type="button" class="inline-action" data-open-work="blossom-kimono-diptych">
+                    3 秒進入雙幅比對 →
+                  </button>
+                </figcaption>
+              </figure>
+              <div class="showcase-mini-strip" aria-label="快速跳轉作品">
+                <button type="button" class="mini-thumb" data-open-work="snow-leopard-quartet" aria-label="開啟雪豹豹豹詳細介紹">
+                  <img src="assets/works/snow-leopard-quartet.jpg" alt="雪豹豹豹組合作縮圖" />
+                  <span>雪豹豹豹</span>
+                </button>
+                <button type="button" class="mini-thumb" data-open-work="bird-on-branch-print"
+                  aria-label="開啟那隻鳥為什麼那麼大詳細介紹">
+                  <img src="assets/works/bird-on-branch-print.jpg" alt="那隻鳥為什麼那麼大縮圖" />
+                  <span>那隻鳥為什麼那麼大</span>
+                </button>
+                <button type="button" class="mini-thumb" data-open-work="still-life-cheetos" aria-label="開啟靜物詳細介紹">
+                  <img src="assets/works/still-life-cheetos.jpg" alt="靜物透明水彩縮圖" />
+                  <span>靜物</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 使用者操作動線導引條 -->
+      <div class="container journey-bar" aria-label="瀏覽動線">
+        <ol class="journey-steps">
+          <li class="is-current"><a href="#hero"><span>01</span> 首頁總覽</a></li>
+          <li><a href="#gallery"><span>02</span> 作品展間</a></li>
+          <li><a href="#gallery" id="journey-detail-trigger"><span>03</span> 專案詳細資訊</a></li>
+          <li><a href="#tech-lab"><span>04</span> 技術展示</a></li>
+          <li><a href="#resume"><span>05</span> 動態履歷</a></li>
+          <li><a href="#contact"><span>06</span> 下載／聯絡</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. 沉浸式作品展間 Gallery (12 件原創與組合作) -->
+    <section id="gallery" class="section gallery-section" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <div class="section-heading-group">
+            <span class="section-kicker">02 / IMMERSIVE EXHIBITION</span>
+            <h2 id="gallery-title">作品展間：視覺創作與數位轉譯</h2>
+            <p class="section-desc">
+              收錄 <strong>12 件</strong>原創作品（含《櫻花》、《雪豹豹豹》完整組合作），涵蓋版畫、水彩油畫、水墨工筆與鉛筆素描。最多 <strong>3
+                次操作</strong>即可進入高解析細節檢視與設計思考脈絡。
+            </p>
+          </div>
+          <div class="gallery-summary-pill" aria-live="polite" id="gallery-count-pill">
+            目前顯示：12 / 12 件作品
+          </div>
+        </header>
+
+        <!-- 分類篩選與檢視控制 -->
+        <div class="gallery-toolbar" data-reveal>
+          <div class="filter-tabs" role="tablist" aria-label="作品分類篩選">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
+              全部作品 <span class="count-badge">12</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="printmaking">
+              版畫藝術 <span class="count-badge">5</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="painting">
+              繪畫與水墨 <span class="count-badge">5</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="drawing">
+              素描創作 <span class="count-badge">2</span>
+            </button>
+          </div>
+
+          <div class="gallery-view-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="open-comparison-shortcut">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="12" y1="3" x2="12" y2="21" />
+                <polyline points="8 8 4 12 8 16" />
+                <polyline points="16 8 20 12 16 16" />
+              </svg>
+              <span>雙聯滑桿實驗：櫻花</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 多欄響應式作品網格 (Desktop 多欄 / Mobile 單欄卡片) -->
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. 原生互動技術展示區 Tech Lab (展現 PDF 規範與前端工程實力) -->
+    <section id="tech-lab" class="section tech-section" aria-labelledby="tech-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <div class="section-heading-group">
+            <span class="section-kicker">03 / NATIVE INTERACTIVE TECH LAB</span>
+            <h2 id="tech-title">原生技術展示：看得到也玩得到的工程規範</h2>
+            <p class="section-desc">
+              不依賴肥大第三方動畫庫，完全以原生 CSS Grid、OKLCH 色彩空間、Fluid Typography 與 HTML5 Canvas 實作，並結合代表性軟體專案成果。
+            </p>
+          </div>
+        </header>
+
+        <div class="lab-grid">
+          <!-- Lab A: OKLCH 感知均勻色彩系統與即時主題調校 -->
+          <article class="lab-card" data-reveal>
+            <div class="lab-card-header">
+              <span class="lab-badge">OKLCH 色彩系統實作</span>
+              <h3>OKLCH 色彩調校與對比即時運算</h3>
+              <p>調整頁面主強調色色相（Hue），全站按鈕、光暈與圖表將以等感知亮度同步切換，同時計算 WCAG AA 對比度。</p>
+            </div>
+
+            <div class="oklch-control-panel">
+              <div class="hue-presets" role="group" aria-label="預設 OKLCH 主題色相">
+                <button type="button" class="preset-dot is-active" data-hue="245"
+                  style="--swatch: oklch(72% 0.15 245)">科技藍 245°</button>
+                <button type="button" class="preset-dot" data-hue="185" style="--swatch: oklch(72% 0.15 185)">極光青
+                  185°</button>
+                <button type="button" class="preset-dot" data-hue="305" style="--swatch: oklch(72% 0.15 305)">電光紫
+                  305°</button>
+                <button type="button" class="preset-dot" data-hue="65" style="--swatch: oklch(72% 0.15 65)">琥珀金
+                  65°</button>
+              </div>
+
+              <label class="range-control" for="oklch-hue-slider">
+                <span>Primary Hue：<strong id="oklch-hue-value">245°</strong></span>
+                <input type="range" id="oklch-hue-slider" min="0" max="360" value="245" />
+              </label>
+
+              <div class="token-table" aria-label="OKLCH 系統調色盤 Token">
+                <div class="token-row">
+                  <span class="token-swatch" style="background: var(--bg)"></span>
+                  <code>Background</code>
+                  <span class="mono-val">oklch(16% 0.02 255)</span>
+                </div>
+                <div class="token-row">
+                  <span class="token-swatch" style="background: var(--surface)"></span>
+                  <code>Surface</code>
+                  <span class="mono-val">oklch(23% 0.025 255)</span>
+                </div>
+                <div class="token-row">
+                  <span class="token-swatch" style="background: var(--primary)"></span>
+                  <code>Primary</code>
+                  <span class="mono-val" id="primary-token-text">oklch(72% 0.15 245)</span>
+                </div>
+                <div class="token-row">
+                  <span class="token-swatch" style="background: var(--text)"></span>
+                  <code>Text / Muted</code>
+                  <span class="mono-val">95% / 70% L</span>
+                </div>
+              </div>
+
+              <div class="contrast-readout" id="contrast-readout">
+                <span>Primary vs. Background 感知亮度差 ΔL：<strong>+56%</strong></span>
+                <span class="wcag-badge">WCAG AA PASS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lab B: Fluid Typography & 互動狀態規範實驗室 -->
+          <article class="lab-card" data-reveal>
+            <div class="lab-card-header">
+              <span class="lab-badge">排版與互動規範</span>
+              <h3>Fluid Typography 與五種狀態回饋</h3>
+              <p>模擬不同視窗寬度下的 <code>clamp()</code> 流體字階計算，並實際操作本作品集嚴格遵守的 5 種互動狀態。</p>
+            </div>
+
+            <div class="fluid-sim-panel">
+              <div class="viewport-presets" role="group" aria-label="模擬視窗寬度">
+                <button type="button" class="chip-btn" data-vw="390">Mobile 390px</button>
+                <button type="button" class="chip-btn" data-vw="768">Tablet 768px</button>
+                <button type="button" class="chip-btn is-active" data-vw="1440">Desktop 1440px</button>
+              </div>
+              <label class="range-control" for="fluid-vw-slider">
+                <span>模擬視窗寬度：<strong id="fluid-vw-value">1440px</strong></span>
+                <input type="range" id="fluid-vw-slider" min="320" max="1600" value="1440" />
+              </label>
+
+              <div class="fluid-preview-box">
+                <div class="fluid-sample-h1" id="fluid-sample-h1">H1 流體標題</div>
+                <div class="fluid-specs">
+                  <div><span>H1</span><code>clamp(2.5rem, 5vw, 4.5rem)</code><strong id="calc-h1">72.0px</strong></div>
+                  <div><span>H2</span><code>clamp(1.8rem, 3vw, 3rem)</code><strong id="calc-h2">43.2px</strong></div>
+                  <div><span>H3</span><code>clamp(1.25rem, 2vw, 1.75rem)</code><strong id="calc-h3">28.0px</strong>
+                  </div>
+                  <div><span>Body</span><code>clamp(1rem, 1.2vw, 1.125rem)</code><strong id="calc-body">17.3px</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="state-playground">
+                <span class="mono-label">互動狀態規範實測 (Hover / Active 0.98 / Focus / Disabled)</span>
+                <div class="state-buttons">
+                  <button type="button" class="btn btn-primary" id="state-test-btn">按住測試 Active (0.98)</button>
+                  <button type="button" class="btn btn-secondary" disabled>Disabled 禁止狀態</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lab C: 原生 Canvas 創作轉譯實驗室 -->
+          <article class="lab-card lab-card-wide" data-reveal>
+            <div class="lab-wide-grid">
+              <div class="lab-wide-info">
+                <span class="lab-badge">創作轉譯實驗室</span>
+                <h3>從傳統視覺到即時生成式 Canvas</h3>
+                <p>
+                  靈感取自展間中的《雪豹豹豹》網版網點與《海豚》凸版印刷版畫：以零依賴原生 <code>HTML5 Canvas</code> 繪製即時響應滑鼠磁場的互動場域，練習將實體美術美學轉化為前端運算。
+                </p>
+                <div class="generative-controls">
+                  <div class="gen-mode-group" role="group" aria-label="生成式模式切換">
+                    <button type="button" class="chip-btn is-active" data-gen-mode="halftone">網版半調點陣</button>
+                    <button type="button" class="chip-btn" data-gen-mode="waves">凸版印刷（海豚夢境流場）</button>
+                  </div>
+                  <label class="range-control" for="gen-density-slider">
+                    <span>運算密度：<strong id="gen-density-val">18</strong></span>
+                    <input type="range" id="gen-density-slider" min="8" max="28" value="18" />
+                  </label>
+                </div>
+                <div class="featured-software-cards">
+                  <div class="mini-project-card">
+                    <strong>視覺藝術 × 互動程式</strong>
+                    <p>將網版網點與《海豚》穿梭海浪、花朵及雲海的刻線韻律轉寫為即時互動參數</p>
+                  </div>
+                  <div class="mini-project-card">
+                    <strong>零依賴原生前端實作</strong>
+                    <p>全站以語意化 HTML5、OKLCH 變數系統與 Vanilla JS 獨立開發完成</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="generative-canvas-wrap">
+                <canvas id="generative-canvas" width="600" height="360"
+                  aria-label="原生 Canvas 生成式互動畫布，移動滑鼠或觸控可產生磁場變化"></canvas>
+                <span class="canvas-hint">移動滑鼠或觸控畫布以互動</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 學習與創作動態時序圖 Resume Timeline (Desktop 橫向時序 / Mobile 縱向時序) -->
+    <section id="resume" class="section resume-section" aria-labelledby="resume-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <div class="section-heading-group">
+            <span class="section-kicker">04 / STUDENT JOURNEY &amp; SKILLS</span>
+            <h2 id="resume-title">學習創作時序與跨領域能力</h2>
+            <p class="section-desc">
+              目前為輔仁大學軟創系學生，以時序圖呈現從傳統美術訓練走向前端互動設計的學習軌跡；桌面版為橫向軌道，手機版自動轉為縱向時序。
+            </p>
+          </div>
+          <div class="timeline-nav-controls" aria-label="時序軌道控制">
+            <button type="button" class="icon-btn" id="timeline-prev" aria-label="上一個學習階段">←</button>
+            <button type="button" class="icon-btn" id="timeline-next" aria-label="下一個學習階段">→</button>
+          </div>
+        </header>
+
+        <!-- 橫向(Desktop) / 縱向(Mobile) 動態學習時序軌道 -->
+        <div class="timeline-wrapper" data-reveal>
+          <div class="timeline-track" id="timeline-track" role="list" aria-label="學業與創作歷程時序">
+            <article class="timeline-node is-selected" role="listitem" tabindex="0" data-milestone="0">
+              <span class="timeline-period">現在 · 在學專題實作</span>
+              <h3>互動式個人作品集網站開發</h3>
+              <p class="timeline-org">天主教輔仁大學 軟創系</p>
+              <ul class="timeline-highlights">
+                <li>整合 <strong>12 件</strong>原創視覺作品與組合作建立線上展間</li>
+                <li>實作 <strong>OKLCH</strong> 色彩系統、流體字階與比對滑桿</li>
+                <li>完整規劃 Desktop (1440px) 與 Mobile (390px) 版面</li>
+              </ul>
+            </article>
+
+            <article class="timeline-node" role="listitem" tabindex="0" data-milestone="1">
+              <span class="timeline-period">課程修習 · 前端與互動</span>
+              <h3>網頁設計與前端技術修習</h3>
+              <p class="timeline-org">輔仁大學 軟體工程與數位創意學程</p>
+              <ul class="timeline-highlights">
+                <li>學習 <strong>HTML5 語意化</strong>、<strong>CSS Grid / Flexbox</strong> 排版</li>
+                <li>運用原生 JavaScript DOM 與 Intersection Observer 實作互動</li>
+                <li>注重 <strong>WCAG AA</strong> 無障礙對比與 SEO 結構化資料</li>
+              </ul>
+            </article>
+
+            <article class="timeline-node" role="listitem" tabindex="0" data-milestone="2">
+              <span class="timeline-period">創作累積 · 版畫實作</span>
+              <h3>版畫印製與色彩構成實驗</h3>
+              <p class="timeline-org">視覺藝術課程與個人版畫系列</p>
+              <ul class="timeline-highlights">
+                <li>完成《雪豹豹豹》、《櫻花》組合作與《蝶舞》、《海豚》</li>
+                <li>以油墨完成直式凸版印刷《那隻鳥為什麼那麼大》</li>
+                <li>累積 <strong>5 件</strong>版畫作品（含多幅組合與壓克力版雙技法）</li>
+              </ul>
+            </article>
+
+            <article class="timeline-node" role="listitem" tabindex="0" data-milestone="3">
+              <span class="timeline-period">基礎養成 · 繪畫、水墨與素描</span>
+              <h3>美術造型、寫生與水墨工筆訓練</h3>
+              <p class="timeline-org">透明水彩、油畫、廣告顏料、水墨工筆與鉛筆素描</p>
+              <ul class="timeline-highlights">
+                <li>完成《石膏素描》、《滅人器》鉛筆素描與《滿漢吃席》水墨工筆</li>
+                <li>進行《靜物》、《228公園》透明水彩、《陽台》油畫與《桑・弗洛爾》廣告顏料創作</li>
+                <li>將手繪構圖與留白思維轉化為數位介面設計基礎</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- 互動技能矩陣 -->
+        <div class="skills-dashboard" data-reveal>
+          <div class="skills-header">
+            <h3>學習技能與創作工具矩陣</h3>
+            <div class="skill-filter-group" role="group" aria-label="技能分類篩選">
+              <button type="button" class="chip-btn is-active" data-skill-cat="all">全部技能</button>
+              <button type="button" class="chip-btn" data-skill-cat="frontend">前端開發</button>
+              <button type="button" class="chip-btn" data-skill-cat="design">視覺與介面</button>
+              <button type="button" class="chip-btn" data-skill-cat="quality">工程素養與協作</button>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skills-grid">
+            <div class="skill-item" data-cat="frontend">
+              <div class="skill-top"><strong>HTML5 語意化 &amp; CSS Grid / Flexbox</strong><span>核心實作</span></div>
+              <div class="skill-bar"><span style="--level: 88%"></span></div>
+            </div>
+            <div class="skill-item" data-cat="frontend">
+              <div class="skill-top"><strong>OKLCH 色彩架構 &amp; Fluid Typography</strong><span>專題應用</span></div>
+              <div class="skill-bar"><span style="--level: 85%"></span></div>
+            </div>
+            <div class="skill-item" data-cat="frontend">
+              <div class="skill-top"><strong>Vanilla JS (ES6+) DOM 互動邏輯</strong><span>持續精進</span></div>
+              <div class="skill-bar"><span style="--level: 82%"></span></div>
+            </div>
+            <div class="skill-item" data-cat="frontend">
+              <div class="skill-top"><strong>HTML5 Canvas 原生互動繪圖</strong><span>專題應用</span></div>
+              <div class="skill-bar"><span style="--level: 80%"></span></div>
+            </div>
+            <div class="skill-item" data-cat="design">
+              <div class="skill-top"><strong>版畫、水墨工筆、水彩油畫與鉛筆素描</strong><span>美術基礎</span></div>
+              <div class="skill-bar"><span style="--level: 92%"></span></div>
+            </div>
+            <div class="skill-item" data-cat="design">
+              <div class="skill-top"><strong>響應式規劃 (RWD) &amp; 無障礙 WCAG AA</strong><span>核心實作</span></div>
+              <div class="skill-bar"><span style="--level: 86%"></span></div>
+            </div>
+            <div class="skill-item" data-cat="design">
+              <div class="skill-top"><strong>UI/UX 原型設計與動態動線規劃</strong><span>持續精進</span></div>
+              <div class="skill-bar"><span style="--level: 84%"></span></div>
+            </div>
+            <div class="skill-item" data-cat="quality">
+              <div class="skill-top"><strong>SEO 標籤與 Schema.org 結構化資料</strong><span>專題應用</span></div>
+              <div class="skill-bar"><span style="--level: 82%"></span></div>
+            </div>
+            <div class="skill-item" data-cat="quality">
+              <div class="skill-top"><strong>AI 工具協同開發與除錯審查</strong><span>實作流程</span></div>
+              <div class="skill-bar"><span style="--level: 85%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 履歷下載與聯絡入口 Contact & Download -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card" data-reveal>
+          <div class="contact-info">
+            <span class="section-kicker">05 / STUDENT RESUME &amp; CONTACT</span>
+            <h2 id="contact-title">取得學生履歷或交流實習合作</h2>
+            <p>
+              目前為在讀學生（尚無正式工作經驗），期望透過作品集展示視覺創作與前端實作的學習成果；歡迎企業實習邀約、師長指導或跨領域專題合作。
+            </p>
+
+            <div class="download-box">
+              <a href="assets/resume.pdf" download="駱亭羽_學生履歷.pdf" class="btn btn-primary btn-lg">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>立即下載學生履歷 PDF</span>
+              </a>
+              <a href="resume.html" class="btn btn-secondary btn-lg">開啟網頁版履歷</a>
+            </div>
+
+            <dl class="contact-details">
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:b29013922@gmail.com">b29013922@gmail.com</a>
+                  <button type="button" class="copy-btn" id="copy-email-btn" data-copy="b29013922@gmail.com">複製</button>
+                </dd>
+              </div>
+              <div>
+                <dt>School</dt>
+                <dd>天主教輔仁大學 軟創系（在學中）</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>New Taipei, Taiwan · 尋求實習／專題合作</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3>快速聯絡訊息（Demo 互動回饋）</h3>
+            <div class="form-field">
+              <label for="sender-name">您的稱呼 / 單位</label>
+              <input type="text" id="sender-name" name="name" placeholder="例如：王同學 / 實習招募窗口" required />
+            </div>
+            <div class="form-field">
+              <label for="sender-email">聯絡信箱</label>
+              <input type="email" id="sender-email" name="email" placeholder="name@example.com" required />
+            </div>
+            <div class="form-field">
+              <label for="sender-topic">洽詢主題</label>
+              <select id="sender-topic" name="topic">
+                <option value="實習機會洽詢 — 前端開發 / UIUX">實習機會洽詢 — 前端開發 / UIUX</option>
+                <option value="校園專題 / 跨領域合作">校園專題 / 跨領域合作</option>
+                <option value="視覺創作與作品交流">視覺創作與作品交流</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sender-message">訊息內容</label>
+              <textarea id="sender-message" name="message" rows="3" placeholder="簡述實習職缺、專題合作或回饋建議..."
+                required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">送出互動訊息</button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 駱亭羽 Luna Luo · 輔仁大學軟創系學生作品集 Demo（OKLCH · Fluid Typography · 原生 HTML/CSS/JS）</p>
+      <div class="footer-links">
+        <a href="#hero">回到頂部</a>
+        <a href="resume.html">網頁版履歷</a>
+        <a href="assets/resume.pdf" download="駱亭羽_學生履歷.pdf">PDF 履歷</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 沉浸式專案詳細資訊 Modal（支援圖片放大、雙聯滑桿比對、四宮格系列切換、鍵盤操作） -->
+  <div class="work-modal" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" tabindex="-1">
+      <header class="modal-header">
+        <div class="modal-breadcrumbs">
+          <span class="modal-cat-badge" id="modal-category">分類</span>
+          <span class="modal-index" id="modal-index">01 / 12</span>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn" id="modal-prev" aria-label="上一件作品">←</button>
+          <button type="button" class="icon-btn" id="modal-next" aria-label="下一件作品">→</button>
+          <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="關閉詳細資訊">✕</button>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <!-- 左側視覺檢視器 -->
+        <div class="modal-visual-stage" id="modal-visual-stage">
+          <div class="stage-toolbar">
+            <div class="stage-mode-pills" id="stage-mode-pills"></div>
+            <button type="button" class="chip-btn" id="toggle-zoom-btn" aria-pressed="false">
+              🔍 細節放大檢視
+            </button>
+          </div>
+
+          <!-- 單圖與放大檢視容器 -->
+          <div class="stage-image-container" id="stage-single-view">
+            <img id="modal-img" src="" alt="" />
+          </div>
+
+          <!-- 雙聯互動比對滑桿容器（櫻花雙幅不同技法對照專用） -->
+          <div class="stage-compare-container" id="stage-compare-view" hidden>
+            <div class="compare-wrapper" id="compare-wrapper">
+              <img src="assets/works/blossom-kimono-crimson.jpg" alt="櫻花・緋紅版（壓克力版肌理技法）" class="compare-base" />
+              <div class="compare-overlay" id="compare-overlay">
+                <img src="assets/works/blossom-kimono-yellow.jpg" alt="櫻花・暖黃版（壓克力版線刻技法）" />
+              </div>
+              <div class="compare-divider" id="compare-divider" aria-hidden="true">
+                <span class="compare-handle">⇄</span>
+              </div>
+              <input type="range" id="compare-slider" class="compare-range" min="0" max="100" value="50"
+                aria-label="拖曳比較《櫻花》壓克力版印刷暖黃版與緋紅版之不同技法" />
+            </div>
+            <div class="compare-labels">
+              <span>← 暖黃版（壓克力版技法 A）</span>
+              <span>緋紅版（壓克力版技法 B） →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側設計思考與技術資訊 -->
+        <aside class="modal-details">
+          <h2 id="modal-title">作品標題</h2>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+
+          <dl class="modal-specs">
+            <div>
+              <dt>創作媒材</dt>
+              <dd id="modal-medium"></dd>
+            </div>
+            <div>
+              <dt>系列／形式</dt>
+              <dd id="modal-series"></dd>
+            </div>
+            <div>
+              <dt>原始檔名</dt>
+              <dd><code id="modal-source"></code></dd>
+            </div>
+          </dl>
+
+          <div class="modal-narrative">
+            <h3>作品脈絡與視覺構成</h3>
+            <p id="modal-description"></p>
+          </div>
+
+          <div class="modal-thinking">
+            <h3>設計思考與前端互動轉譯</h3>
+            <p id="modal-thinking"></p>
+          </div>
+
+          <div class="modal-tags" id="modal-tags"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全域輕量提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+
+</html>

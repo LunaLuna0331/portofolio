@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>駱亭羽 Luna Luo｜在讀學生線上履歷 Resume</title>
+  <meta name="description" content="駱亭羽 Luna Luo（天主教輔仁大學軟創系在讀學生）線上履歷 — 結合視覺藝術創作與互動前端學習成果，支援一鍵下載 PDF 履歷與列印檢視。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    .resume-page {
+      padding-block: var(--space-5);
+    }
+
+    .resume-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .resume-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 56px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .resume-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-top h1 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+    }
+
+    .resume-role {
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .resume-contact-list {
+      text-align: right;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    .resume-summary {
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--muted);
+    }
+
+    .resume-columns {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: var(--space-5);
+      padding-top: var(--space-4);
+    }
+
+    .resume-block-title {
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      padding-bottom: 8px;
+      margin-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .exp-item {
+      margin-bottom: var(--space-3);
+    }
+
+    .exp-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-1);
+      margin-bottom: 4px;
+    }
+
+    .exp-period {
+      font-family: "JetBrains Mono", monospace;
+      font-size: var(--fs-xs);
+      color: var(--primary);
+    }
+
+    .exp-org {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+      margin-bottom: 8px;
+    }
+
+    .exp-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .skill-group {
+      margin-bottom: var(--space-3);
+    }
+
+    .skill-group h4 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-size: var(--fs-xs);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: oklch(18% 0.02 255);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .project-mini {
+      padding: var(--space-2);
+      border-radius: var(--radius-md);
+      background: oklch(18% 0.02 255);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-2);
+    }
+
+    .project-mini p {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .resume-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .resume-contact-list {
+        text-align: left;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111827 !important;
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+      }
+
+      .resume-page {
+        width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .resume-toolbar {
+        display: none !important;
+      }
+
+      .resume-sheet {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .resume-top {
+        padding-bottom: 12px !important;
+        gap: 12px !important;
+      }
+
+      .resume-top h1 {
+        font-size: 24px !important;
+      }
+
+      .resume-contact-list {
+        text-align: right !important;
+        font-size: 11px !important;
+      }
+
+      .resume-summary {
+        padding-block: 10px !important;
+      }
+
+      .resume-columns {
+        grid-template-columns: 1.4fr 1fr !important;
+        gap: 22px !important;
+        padding-top: 12px !important;
+      }
+
+      .resume-block-title {
+        font-size: 13px !important;
+        margin-bottom: 8px !important;
+        padding-bottom: 4px !important;
+      }
+
+      .exp-item,
+      .skill-group {
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+      }
+
+      .project-mini {
+        padding: 8px 10px !important;
+        margin-bottom: 0 !important;
+        break-inside: avoid;
+      }
+
+      .resume-role,
+      .resume-block-title,
+      .exp-period {
+        color: #1d4ed8 !important;
+      }
+
+      .resume-summary,
+      .resume-contact-list,
+      .exp-org,
+      .exp-list,
+      .project-mini p {
+        color: #374151 !important;
+      }
+
+      .exp-list {
+        font-size: 11.5px !important;
+      }
+
+      .skill-pill,
+      .project-mini {
+        background: #f3f4f6 !important;
+        border-color: #d1d5db !important;
+        color: #111827 !important;
+      }
+
+      .skill-pill {
+        font-size: 10.5px !important;
+        padding: 3px 8px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container resume-page">
+    <div class="resume-toolbar">
+      <a href="index.html" class="btn btn-secondary">← 返回互動式作品集</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <button type="button" class="btn btn-ghost" onclick="window.print()">列印此頁</button>
+        <a href="assets/resume.pdf" download="駱亭羽_學生履歷.pdf" class="btn btn-primary">一鍵下載學生履歷 PDF</a>
+      </div>
+    </div>
+
+    <article class="resume-sheet">
+      <header class="resume-top">
+        <div>
+          <h1>駱亭羽 Luna Luo</h1>
+          <p class="resume-role">天主教輔仁大學 軟創系 在讀學生｜視覺創作與互動前端學習者</p>
+        </div>
+        <div class="resume-contact-list">
+          <span>b29013922@gmail.com</span>
+          <span>New Taipei, Taiwan</span>
+        </div>
+      </header>
+
+      <section class="resume-summary" aria-label="個人簡介">
+        <h2 class="resume-block-title">個人簡介 PROFILE</h2>
+        <p>
+          現為天主教輔仁大學軟體工程與數位創意學士學位學程（軟創系）在讀學生，尚未具備正職工作經驗。擁有鉛筆素描、透明水彩、油畫、廣告顏料、水墨工筆與版畫等傳統視覺藝術訓練背景，並於課堂及自主學習中持續精進語意化 HTML5、CSS Grid /
+          OKLCH 色彩系統、Fluid Typography 與原生 JavaScript / Canvas 互動開發。
+        </p>
+      </section>
+
+      <div class="resume-columns">
+        <div>
+          <section aria-label="學習與創作歷程">
+            <h2 class="resume-block-title">學習與創作歷程 LEARNING JOURNEY</h2>
+
+            <article class="exp-item">
+              <div class="exp-head">
+                <strong>互動式個人作品集網站專題</strong>
+                <span class="exp-period">在學專題實作</span>
+              </div>
+              <p class="exp-org">網頁設計期末專題 · 天主教輔仁大學 軟創系</p>
+              <ul class="exp-list">
+                <li>獨立規劃與實作作品集網站，整合 12 件原創視覺作品與組合作（版畫、繪畫水墨、鉛筆素描）。</li>
+                <li>導入 OKLCH 感知均勻調色盤、Fluid Typography 流體字階與 8px 留白系統。</li>
+                <li>實作原生 HTML5 Canvas 互動粒子場域、雙聯作品滑桿比對與 RWD 響應式介面（1440px / 390px）。</li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-head">
+                <strong>版畫印製與組合作創作系列</strong>
+                <span class="exp-period">視覺創作累積</span>
+              </div>
+              <p class="exp-org">個人版畫創作（5 件作品，含雙幅與四聯組合作）</p>
+              <ul class="exp-list">
+                <li>運用網版半調分色、凸版油墨印刷與壓克力版雙技法等不同印製工藝。</li>
+                <li>代表作包含《雪豹豹豹》（四聯組合）、《櫻花》（壓克力版雙幅組合）、《蝶舞》、《那隻鳥為什麼那麼大》與《海豚》。</li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-head">
+                <strong>繪畫寫生、水墨工筆與素描訓練</strong>
+                <span class="exp-period">美學基礎養成</span>
+              </div>
+              <p class="exp-org">透明水彩、油畫、廣告顏料、水墨工筆與鉛筆素描（7 件作品）</p>
+              <ul class="exp-list">
+                <li>完成《靜物》、《228公園》（透明水彩）、《陽台》（油畫）、《桑・弗洛爾》（廣告顏料）與《滿漢吃席》（水墨工筆）。</li>
+                <li>透過《石膏素描》、《滅人器》鉛筆素描培養明度層級、材質表現與視覺動線構圖能力。</li>
+              </ul>
+            </article>
+          </section>
+        </div>
+
+        <aside aria-label="學習技能與學歷">
+          <section>
+            <h2 class="resume-block-title">學習技能 SKILLS</h2>
+            <div class="skill-group">
+              <h4>前端開發基礎 Frontend</h4>
+              <div class="pill-wrap">
+                <span class="skill-pill">HTML5 語意化標籤</span>
+                <span class="skill-pill">CSS Grid / Flexbox</span>
+                <span class="skill-pill">OKLCH / Fluid Type</span>
+                <span class="skill-pill">Vanilla JS (ES6+)</span>
+                <span class="skill-pill">HTML5 Canvas 基礎繪圖</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>視覺藝術與介面設計 Visual &amp; UI</h4>
+              <div class="pill-wrap">
+                <span class="skill-pill">版畫／水墨工筆／水彩油畫／鉛筆素描</span>
+                <span class="skill-pill">響應式網頁規劃 (RWD)</span>
+                <span class="skill-pill">無障礙 WCAG AA 概念</span>
+                <span class="skill-pill">視覺動線與版面留白</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>工具與協作流程 Workflow</h4>
+              <div class="pill-wrap">
+                <span class="skill-pill">SEO / Schema.org 基礎</span>
+                <span class="skill-pill">AI 協同開發與除錯</span>
+                <span class="skill-pill">Chrome 開發者工具</span>
+              </div>
+            </div>
+          </section>
+
+          <section style="margin-top: 24px;">
+            <h2 class="resume-block-title">學歷背景 EDUCATION</h2>
+            <article class="exp-item">
+              <div class="exp-head">
+                <strong>軟體工程與數位創意學士學位學程（軟創系）</strong>
+                <span class="exp-period">在學中</span>
+              </div>
+              <p class="exp-org">天主教輔仁大學 Fu Jen Catholic University</p>
+              <ul class="exp-list">
+                <li>修習網頁前端設計、程式邏輯與數位創意應用課程</li>
+                <li>持續整合視覺藝術創作與互動程式專題實作</li>
+              </ul>
+            </article>
+          </section>
+        </aside>
+      </div>
+    </article>
+  </main>
+</body>
+
+</html>
