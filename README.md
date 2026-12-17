@@ -17,18 +17,18 @@
 
 <p>```text <br>
 <p>網頁期末/ <br>
-<p>├── index.html &emsp;              # 作品集主頁面（語意化 HTML5 + SEO + Schema.org） <br>
-<p>├── resume.html &emsp;             # 在讀學生線上網頁履歷（支援列印 A4 樣式） <br>
+<p>├── index.html &emsp; &emsp;             # 作品集主頁面（語意化 HTML5 + SEO + Schema.org） <br>
+<p>├── resume.html &emsp; &emsp;            # 在讀學生線上網頁履歷（支援列印 A4 樣式） <br>
 <p>├── styles/ <br>
-<p>│   └── main.css &emsp;            # OKLCH 調色盤、Fluid Type、RWD 與互動狀態規範 <br>
+<p>│   └── main.css &emsp; &emsp;           # OKLCH 調色盤、Fluid Type、RWD 與互動狀態規範 <br>
 <p>├── scripts/ <br>
-<p>│   ├── data.js &emsp;             # 12 件作品展示資料與設計脈絡 <br>
-<p>│   └── main.js &emsp;              # Canvas 粒子、篩選、比對滑桿、OKLCH/Fluid 實驗室 <br>
+<p>│   ├── data.js &emsp; &emsp;            # 12 件作品展示資料與設計脈絡 <br>
+<p>│   └── main.js &emsp; &emsp;             # Canvas 粒子、篩選、比對滑桿、OKLCH/Fluid 實驗室 <br>
 <p>├── assets/ <br>
-<p>│   ├── resume.pdf &emsp;           # 匯出之單頁 A4 學生履歷 PDF <br>
-<p>│   └── works &emsp;                # 最佳化作品圖檔 <br>
-<p>├── README.md &emsp;                # GitHub 倉庫說明文件 <br>
-<p>└── 專案說明書.docx &emsp;            # GitHub Pages 部署、README 查驗與排錯說明書 <br>
+<p>│   ├── resume.pdf &emsp; &emsp;          # 匯出之單頁 A4 學生履歷 PDF <br>
+<p>│   └── works &emsp; &emsp;               # 最佳化作品圖檔 <br>
+<p>├── README.md &emsp; &emsp;               # GitHub 倉庫說明文件 <br>
+<p>└── 專案說明書.docx &emsp; &emsp;           # GitHub Pages 部署、README 查驗與排錯說明書 <br>
 <p>``` <br>
 
 <p>## 技術架構<br>
