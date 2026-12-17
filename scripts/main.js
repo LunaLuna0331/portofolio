@@ -333,6 +333,8 @@
     const isCompare = mode === "compare";
     stageSingleView.hidden = isCompare;
     stageCompareView.hidden = !isCompare;
+    stageSingleView.style.display = isCompare ? "none" : "";
+    stageCompareView.style.display = isCompare ? "" : "none";
     toggleZoomBtn.hidden = isCompare;
     if (isCompare) setComparePosition(Number(compareSlider?.value || 50));
 

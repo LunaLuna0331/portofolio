@@ -61,6 +61,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + var(--space-3));
@@ -1619,6 +1623,11 @@ button:disabled {
   width: 150%;
   max-width: none;
   cursor: zoom-out;
+}
+
+.stage-image-container[hidden],
+.stage-compare-container[hidden] {
+  display: none !important;
 }
 
 /* 雙聯互動比對滑桿 */
